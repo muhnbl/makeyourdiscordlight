@@ -8,6 +8,8 @@ Trim unused modules from official Discord on Windows and optionally install [Ope
 ![PowerShell](https://img.shields.io/badge/PowerShell-5.1%20%7C%207+-5391FE?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-23A55A?style=flat-square)
 
+**[Live Website & Interactive Mockup](https://muhnbl.github.io/makeyourdiscordlight/)**
+
 </div>
 
 ## Quick start

@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, ui-monospace, monospace;
+  --color-void: #000000;
+  --color-surface: #0a0b0f;
+  --color-hairline: #1d2029;
+  --color-discord: #5865f2;
+  --color-discord-bright: #7983f5;
+  --color-discord-dark: #4752c4;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #000000;
+    color: #ffffff;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #5865f2;
+    outline-offset: 2px;
+  }
+}
+
+/* Signature chamfered cut-corner frames inspired by ChainGPT HUD geometry */
+.chamfer-sm {
+  clip-path: polygon(
+    8px 0,
+    100% 0,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    0 100%,
+    0 8px
+  );
+}
+
+.chamfer-md {
+  clip-path: polygon(
+    14px 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%,
+    0 14px
+  );
+}
+
+/* Subtle architectural HUD grid backdrop */
+.hud-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Crisp custom scrollbars for the embedded WPF log terminal */
+.wpf-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.wpf-scroll::-webkit-scrollbar-track {
+  background: #141518;
+}
+.wpf-scroll::-webkit-scrollbar-thumb {
+  background: #35373c;
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
