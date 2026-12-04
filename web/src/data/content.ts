@@ -22,28 +22,15 @@ export const ONE_LINER = `irm ${RAW_SCRIPT_URL} | iex`;
 
 export const SECTIONS = [
   { id: 'intro', index: '01', label: 'Overview' },
-  { id: 'modules', index: '02', label: 'Modules' },
-  { id: 'flow', index: '03', label: 'How it works' },
-  { id: 'presets', index: '04', label: 'Presets & CLI' },
-  { id: 'faq', index: '05', label: 'FAQ' },
+  { id: 'modules', index: '02', label: 'Scope' },
+  { id: 'presets', index: '03', label: 'Presets' },
+  { id: 'faq', index: '04', label: 'FAQ' },
 ] as const;
 
-export const HUD_METRICS = [
-  {
-    tag: 'CORE PAYLOAD',
-    value: '4.21 MB -> 41.4 KB',
-    detail: 'Stock app.asar replaced with verified GooseMod/OpenAsar nightly.',
-  },
-  {
-    tag: 'DISK RECLAIMED',
-    value: '470.3 MB FREED',
-    detail: 'Cleared old caches, 53 unused locale packs, and 6 optional modules.',
-  },
-  {
-    tag: 'ANIMATIONS & VOICE',
-    value: '100% PRESERVED',
-    detail: 'Hardware acceleration, Reduced Motion off, voice and Game Activity untouched.',
-  },
+export const HERO_STATS = [
+  { value: '4.21 MB -> 41 KB', label: 'app.asar with OpenAsar' },
+  { value: '470 MB', label: 'typical disk freed' },
+  { value: '1-click', label: 'backup & restore' },
 ] as const;
 
 export const PRESET_CONFIGS: Record<PresetKey, PatchOptions> = {
@@ -79,164 +66,74 @@ export const PRESET_CONFIGS: Record<PresetKey, PatchOptions> = {
   },
 };
 
-export interface ModuleItem {
-  index: string;
-  name: string;
-  modules: string[];
-  status: 'kept' | 'optional';
-  summary: string;
-}
-
-export const MODULE_ITEMS: ModuleItem[] = [
-  {
-    index: '01',
-    name: 'Animations and GPU rendering',
-    modules: ['Hardware Acceleration', 'Reduced Motion untouched'],
-    status: 'kept',
-    summary:
-      'Discord keeps smooth hover transitions, GIFs, animated avatars, and GPU compositing enabled.',
-  },
-  {
-    index: '02',
-    name: 'Voice, video, and game screen share',
-    modules: ['discord_voice', 'discord_media', 'discord_hook'],
-    status: 'kept',
-    summary:
-      'Calls, camera streams, and hooked game window capture stay intact across every preset.',
-  },
-  {
-    index: '03',
-    name: 'Game Activity and Rich Presence',
-    modules: ['discord_game_utils', 'discord_rpc', 'discord_erlpack', 'discord_zstd'],
-    status: 'kept',
-    summary:
-      'Running games still show on your profile and WebSocket compression stays fast.',
-  },
-  {
-    index: '04',
-    name: 'OpenAsar core replacement',
-    modules: ['resources/app.asar'],
-    status: 'optional',
-    summary:
-      'Swaps the ~4.2 MB stock app.asar with the ~41 KB GooseMod/OpenAsar build after checking the ASAR binary header.',
-  },
-  {
-    index: '05',
-    name: 'Overlay, Krisp, and spellcheck',
-    modules: ['discord_overlay2', 'discord_desktop_overlay', 'discord_krisp', 'discord_spellcheck'],
-    status: 'optional',
-    summary:
-      'Toggle each module individually depending on whether you use in-game overlays, Krisp mic filtering, or typo underlines.',
-  },
-  {
-    index: '06',
-    name: 'Legacy store bloat, locales, and cache',
-    modules: ['discord_cloudsync', 'discord_dispatch', 'locales/*.pak', 'Cache / GPUCache'],
-    status: 'optional',
-    summary:
-      'Removes dead Discord Store modules, unused language packs (keeping en-US, id, and your OS UI locale), and cache folders while preserving your login.',
-  },
-];
-
-export interface PipelineStep {
-  index: string;
+export interface ScopeRow {
   title: string;
-  short: string;
-  details: string;
-  pathHint: string;
+  tags: string;
 }
 
-export const PIPELINE_STEPS: PipelineStep[] = [
+export const KEPT_ROWS: ScopeRow[] = [
   {
-    index: '01',
-    title: 'Run one PowerShell command',
-    short: 'No installer and no .exe download. Opens a native WPF window.',
-    details:
-      'Running irm | iex loads a pure-ASCII PowerShell script compatible with Windows PowerShell 5.1 and PowerShell 7+. It scans %LOCALAPPDATA% for Stable, PTB, and Canary channels using semantic version sorting.',
-    pathHint: 'irm https://raw.githubusercontent.com/.../patch.ps1 | iex',
+    title: 'Animations & GPU acceleration',
+    tags: 'Hardware Accel on, Reduced Motion untouched',
   },
   {
-    index: '02',
-    title: 'Confirm close and back up stock files',
-    short: 'Asks before closing active calls, then writes *.bak-original backups.',
-    details:
-      'If Discord is running, a dialog confirms before stopping only the selected channel processes (matching exact executable paths). Stock app.asar (>150 KB) and settings.json are copied to *.bak-original before any edit.',
-    pathHint: '%LOCALAPPDATA%\\Discord\\app-*\\resources\\app.asar.bak-original',
+    title: 'Voice, video & game screen share',
+    tags: 'discord_voice, discord_media, discord_hook',
   },
   {
-    index: '03',
-    title: 'Trim selected bloat and stage OpenAsar',
-    short: 'Removes chosen modules, cleans cache, and writes BOM-free UTF-8 JSON.',
-    details:
-      'Only selected optional modules and unused locales are deleted. settings.json is saved as UTF-8 without BOM so Electron JSON.parse never breaks. OpenAsar downloads to a temp file on the same drive and passes an ASAR header check before replacing app.asar.',
-    pathHint: '%APPDATA%\\discord\\settings.json (UTF-8 no BOM)',
+    title: 'Game Activity & Rich Presence',
+    tags: 'discord_game_utils, discord_rpc',
   },
   {
-    index: '04',
-    title: 'Relaunch and 1-click surgical restore',
-    short: 'Starts via Squirrel Update.exe; revert cleanly any time.',
-    details:
-      'Restore Backup copies stock app.asar back, removes only the patched keys in settings.json so newer user settings stay intact, and deletes the optional local-only Auto-Repatch task if you enabled it.',
-    pathHint: '%LOCALAPPDATA%\\MakeYourDiscordLight (removed on Restore)',
+    title: 'Login session & fast codecs',
+    tags: 'Local Storage, IndexedDB, erlpack, zstd',
   },
 ];
 
-export type FaqCategory = 'General' | 'Safety & ToS' | 'Updates';
+export const TRIMMED_ROWS: ScopeRow[] = [
+  {
+    title: 'OpenAsar core swap',
+    tags: 'resources/app.asar (~41 KB, header-checked)',
+  },
+  {
+    title: 'Game Overlay & Krisp mic filter',
+    tags: 'discord_overlay2, discord_desktop_overlay, discord_krisp',
+  },
+  {
+    title: 'Spellcheck & legacy store modules',
+    tags: 'discord_spellcheck, discord_cloudsync, discord_dispatch',
+  },
+  {
+    title: 'Unused locales & old caches',
+    tags: 'keeps en-US + OS language, clears Cache / GPUCache',
+  },
+];
 
 export interface FaqItem {
-  category: FaqCategory;
   question: string;
   answer: string;
 }
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    category: 'General',
-    question: 'Will this disable Discord animations, GIFs, or hardware acceleration?',
+    question: 'Does this disable animations or log me out?',
     answer:
-      'No. MakeYourDiscordLight leaves Hardware Acceleration enabled and never turns on Reduced Motion. UI transitions, animated avatars, stickers, and screen sharing keep working normally.',
+      'No. Hardware acceleration and Reduced Motion stay untouched, and cache cleanup skips Local Storage and IndexedDB so you stay signed in.',
   },
   {
-    category: 'General',
-    question: 'Does clearing cache log me out of Discord?',
-    answer:
-      'No. Only Cache, Code Cache, and GPUCache are cleared. Local Storage and IndexedDB are untouched, so your account session stays signed in.',
-  },
-  {
-    category: 'General',
-    question: 'How do I verify that OpenAsar is actually running?',
-    answer:
-      'Open Discord Settings and check for the OpenAsar tab in the sidebar, or re-open MakeYourDiscordLight and look for the green OpenAsar Active badge in the top-right corner.',
-  },
-  {
-    category: 'Safety & ToS',
     question: 'Is OpenAsar against Discord Terms of Service?',
     answer:
-      'Yes, technically. Replacing app.asar or removing bundled modules modifies the official client installation. If you want to skip OpenAsar completely, uncheck "Install OpenAsar" and run only the cache and module cleanup.',
+      'Yes, technically. Replacing app.asar modifies the client. If you prefer to skip OpenAsar, uncheck it and use only module and cache cleanup.',
   },
   {
-    category: 'Safety & ToS',
-    question: 'Does Auto-Repatch run remote code from GitHub when I log in?',
+    question: 'How do Discord updates and Auto-Repatch work?',
     answer:
-      'No. When you opt into Auto-Repatch on Login, the script saves a self-contained local script and config under %LOCALAPPDATA%\\MakeYourDiscordLight. It never fetches or executes remote PowerShell scripts at logon.',
+      'Small daily UI updates leave the patch alone. Major host updates (1 to 2 times a month) reset app.asar. Re-run the irm command or opt into Auto-Repatch, which runs locally from %LOCALAPPDATA% with zero remote logon scripts.',
   },
   {
-    category: 'Safety & ToS',
-    question: 'How do I undo everything cleanly?',
+    question: 'How do I undo everything?',
     answer:
-      'Click Restore Backup in the GUI (or run with -Restore). It restores stock app.asar, removes only patched keys from settings.json, unregisters the scheduled task, and deletes %LOCALAPPDATA%\\MakeYourDiscordLight.',
-  },
-  {
-    category: 'Updates',
-    question: 'Do daily Discord updates break the patch?',
-    answer:
-      'Small daily UI updates do not touch app.asar or removed modules. Larger host updates (once or twice a month) create a new app-1.0.xxxx folder with a stock app.asar; either re-run the irm command or enable Auto-Repatch on Login.',
-  },
-  {
-    category: 'Updates',
-    question: 'How do I get a deleted module like Krisp or Overlay back?',
-    answer:
-      'Discord automatically re-downloads missing modules on the next host update. If you need a module back right away, run the official Discord installer once; your login and settings stay intact.',
+      'Click Restore Backup in the window (or run with -Restore). It restores stock app.asar, removes only patched keys from settings.json, and removes the optional scheduled task.',
   },
 ];
 

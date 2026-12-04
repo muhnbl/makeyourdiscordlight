@@ -7,7 +7,7 @@ export function SectionRail({ activeId }: { activeId: string }) {
       aria-label="Section navigation"
       className="fixed top-1/2 right-4 z-40 hidden -translate-y-1/2 xl:flex xl:flex-col xl:items-end xl:gap-3"
     >
-      <span className="font-mono text-[10px] tracking-[0.2em] text-white/40 uppercase">
+      <span className="font-mono text-[10px] tracking-[0.2em] text-white/35 uppercase">
         Sections
       </span>
       <nav className="flex flex-col items-end gap-2">
@@ -24,7 +24,7 @@ export function SectionRail({ activeId }: { activeId: string }) {
                 className={`transition-opacity duration-200 ${
                   isActive
                     ? 'text-white opacity-100'
-                    : 'text-white/45 opacity-0 group-hover:opacity-100'
+                    : 'text-white/40 opacity-0 group-hover:opacity-100'
                 }`}
               >
                 <span className="hidden 2xl:inline">{sec.label} </span>
@@ -35,14 +35,14 @@ export function SectionRail({ activeId }: { activeId: string }) {
                   <motion.span
                     layoutId="rail-bracket"
                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                    className="absolute inset-0 border border-[#5865F2] bg-[#5865F2]/15"
+                    className="absolute inset-0 border border-white/35 bg-white/[0.04]"
                   />
                 )}
                 <span
                   className={`h-1.5 w-1.5 transition-colors ${
                     isActive
                       ? 'bg-[#5865F2]'
-                      : 'bg-white/30 group-hover:bg-white/75'
+                      : 'bg-white/25 group-hover:bg-white/70'
                   }`}
                 />
               </span>

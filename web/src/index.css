@@ -14,6 +14,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    color-scheme: dark;
     background-color: #000000;
     color: #ffffff;
   }
@@ -55,16 +56,20 @@
   background-size: 64px 64px;
 }
 
-/* Crisp custom scrollbars for the embedded WPF log terminal */
+/* Crisp custom scrollbars for code boxes and the embedded WPF log terminal */
 .wpf-scroll::-webkit-scrollbar {
-  width: 6px;
+  width: 5px;
+  height: 5px;
 }
 .wpf-scroll::-webkit-scrollbar-track {
-  background: #141518;
+  background: #0a0b0f;
 }
 .wpf-scroll::-webkit-scrollbar-thumb {
-  background: #35373c;
+  background: #2c2f3a;
   border-radius: 3px;
+}
+.wpf-scroll::-webkit-scrollbar-thumb:hover {
+  background: #464a5b;
 }
 
 @media (prefers-reduced-motion: reduce) {

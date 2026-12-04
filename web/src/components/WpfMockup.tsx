@@ -207,14 +207,13 @@ export function WpfMockup() {
       className="relative flex flex-col border border-[#1D2029] bg-[#0A0B0F] p-3 md:p-4"
       onPointerDown={takeControl}
     >
-      <CornerBrackets active={isPatched} />
+      <CornerBrackets />
 
       {/* Mode switcher bar above the real WPF frame */}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[#1D2029] pb-2.5">
-        <div className="flex items-center gap-2 font-mono text-[11px] text-white/60">
-          <span className="inline-block h-2 w-2 rounded-full bg-[#5865F2]" />
-          <span>REAL PRODUCT WINDOW</span>
-          <span className="hidden text-white/30 sm:inline">/ CLICK PRESETS TO TEST</span>
+        <div className="flex items-center gap-2 font-mono text-[11px] text-white/55">
+          <span className="inline-block h-1.5 w-1.5 bg-white/70" />
+          <span>REAL WPF WINDOW</span>
         </div>
 
         <div className="inline-flex border border-[#242733] bg-black p-0.5 font-mono text-[11px]">
@@ -223,8 +222,8 @@ export function WpfMockup() {
             onClick={() => setViewMode('interactive')}
             className={`inline-flex cursor-pointer items-center gap-1.5 px-2.5 py-1 transition-colors ${
               viewMode === 'interactive'
-                ? 'bg-[#5865F2] text-white'
-                : 'text-white/60 hover:text-white'
+                ? 'bg-white font-medium text-black'
+                : 'text-white/55 hover:text-white'
             }`}
           >
             <Monitor className="h-3 w-3" />
@@ -235,8 +234,8 @@ export function WpfMockup() {
             onClick={() => setViewMode('screenshot')}
             className={`inline-flex cursor-pointer items-center gap-1.5 px-2.5 py-1 transition-colors ${
               viewMode === 'screenshot'
-                ? 'bg-[#5865F2] text-white'
-                : 'text-white/60 hover:text-white'
+                ? 'bg-white font-medium text-black'
+                : 'text-white/55 hover:text-white'
             }`}
           >
             <ImageIcon className="h-3 w-3" />
